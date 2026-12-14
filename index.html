@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Challenge</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        margin: 22px;
+      }
+
+      #colors {
+        background-color: darkslategray;
+      }
+
+      h1 {
+        padding: 20px;
+      }
+      
+      button {
+        padding: 10px;
+        margin-left: 18px;
+      }
+
+      p {
+        margin: 20px;
+        font-weight: 700;
+      }
+      
+      #circledColors {
+        width: 150px;
+        height: 150px;
+        border: solid black;
+        border-radius: 50%;
+        background-color: lightgray;
+        margin-top: 20px;
+      }
+
+      #randomColors {
+        margin: 15px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <head>
+      <h1>Pick A Random Color</h1>
+    </head>
+    <main>
+      <div id="colors"></div>
+        
+        <button id="colorBtn">Click Here!</button>
+
+        <div id="circledColors"></div>
+
+        <p id="colorName"></p>
+      </div>
+    </main>
+    <script>
+      "use strict";
+
+      const colors = [
+        "Red", "Blue", "Green", "Yellow", "Orange",
+        "Purple", "Pink", "Black", "Gray",
+        "Brown", "Cyan", "Magenta", "Navy", "Turquoise",
+        "Gold", "Silver", "Beige", "Maroon", "Olive"
+      ];
+
+      const getRandomColor = () => Math.floor(Math.random() * colors.length);
+
+      colorBtn.onclick = function () {
+        const randomIndex = getRandomColor();
+        const randomColor = colors[randomIndex];
+    
+        circledColors.style.backgroundColor = randomColor;
+        colorName.innerText = randomColor;
+        colorName.style.color = randomColor;
+      }
+  
+
+      const countries = [
+        "Egypt",
+        "Palestine",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Jordan",
+        "Morocco",
+        "Algeria",
+        "Tunisia",
+        "Libya",
+        "Sudan",
+        "Turkey",
+        "Malaysia",
+        "Indonesia",
+        "Japan",
+        "China",
+        "South Korea",
+        "Germany",
+        "France",
+        "Italy",
+        "Brazil",
+        "Argentina",
+        "Spain",
+        "Portugal",
+        "India",
+        "Pakistan",
+      ];
+
+      const singleNameCountries = countries.filter(
+        (country) => !country.includes(" "),
+      );
+
+      const sortCountries = singleNameCountries.sort();
+      console.log(sortCountries);
+
+
+      const books = [
+        "The Alchemist", "Animal Farm", "1984", "The Little Prince",
+        "The Hobbit", "The Old Man and the Sea", "Treasure Island",
+        "Robinson Crusoe", "The Secret Garden", "Oliver Twist",
+        "Great Expectations", "Jane Eyre", "Wuthering Heights",
+        "The Call of the Wild", "Around the World in 80 Days",
+        "Journey to the Center of the Earth", "Frankenstein",
+        "Dracula", "The Jungle Book", "Alice's Adventures in Wonderland"
+      ];
+
+      const bookTitle = books.filter((book) => book.length < 20);
+      console.log(bookTitle);
+
+
+    </script>
+  </body>
+</html>
